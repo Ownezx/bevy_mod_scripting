@@ -1,0 +1,25 @@
+#main_script main_a.lua
+SetCurrentLanguage language="@this_script_language"
+InstallPlugin
+FinalizeApp
+LoadScriptAs as_name="dep_math" path="shared/math.lua"
+WaitForScriptAssetLoaded name="dep_math"
+LoadScriptAs as_name="root_a" path="@this_script"
+WaitForScriptAssetLoaded name="root_a"
+LoadScriptAs as_name="root_b" path="main_b.lua"
+WaitForScriptAssetLoaded name="root_b"
+SpawnEntityWithScript name="entity_a" script="root_a"
+SpawnEntityWithScript name="entity_b" script="root_b"
+RunUpdateOnce
+EmitScriptCallbackEvent emit_response=true entity="entity_a" label="OnTest" language=null recipients="EntityScript" script="root_a"
+EmitScriptCallbackEvent emit_response=true entity="entity_b" label="OnTest" language=null recipients="EntityScript" script="root_b"
+RunUpdateOnce
+AssertCallbackSuccess attachment="EntityScript" entity="entity_a" label="OnTest" script="root_a" expect_string_value="10"
+AssertCallbackSuccess attachment="EntityScript" entity="entity_b" label="OnTest" script="root_b" expect_string_value="15"
+ReloadScriptFrom script="dep_math" path="updated/shared/math.lua"
+RunUpdateOnce
+EmitScriptCallbackEvent emit_response=true entity="entity_a" label="OnTest" language=null recipients="EntityScript" script="root_a"
+EmitScriptCallbackEvent emit_response=true entity="entity_b" label="OnTest" language=null recipients="EntityScript" script="root_b"
+RunUpdateOnce
+AssertCallbackSuccess attachment="EntityScript" entity="entity_a" label="OnTest" script="root_a" expect_string_value="15"
+AssertCallbackSuccess attachment="EntityScript" entity="entity_b" label="OnTest" script="root_b" expect_string_value="20"

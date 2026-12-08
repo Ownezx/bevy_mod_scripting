@@ -1,0 +1,19 @@
+[package]
+name = "bevy_mod_scripting_dependency_tracking"
+description = "Engine-independent dependency graph for script dependency tracking"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme.workspace = true
+
+[lib]
+name = "bevy_mod_scripting_dependency_tracking"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

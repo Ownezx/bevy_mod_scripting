@@ -50,6 +50,7 @@ bevy_mod_scripting_bindings_domain = { workspace = true }
 bevy_mod_scripting_asset = { workspace = true }
 bevy_mod_scripting_script = { workspace = true }
 bevy_mod_scripting_world = { workspace = true }
+bevy_mod_scripting_dependency_tracking = { workspace = true }
 mlua = { workspace = true, features = ["vendored", "send", "macros"] }
 profiling = { workspace = true }
 

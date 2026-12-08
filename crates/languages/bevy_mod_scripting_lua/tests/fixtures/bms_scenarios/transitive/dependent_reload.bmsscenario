@@ -1,0 +1,18 @@
+#main_script main.lua
+SetCurrentLanguage language="@this_script_language"
+InstallPlugin
+FinalizeApp
+LoadScriptAs as_name="dep_math" path="shared/math.lua"
+WaitForScriptAssetLoaded name="dep_math"
+LoadScriptAs as_name="root" path="@this_script"
+WaitForScriptAssetLoaded name="root"
+SpawnEntityWithScript name="root_entity" script="root"
+RunUpdateOnce
+EmitScriptCallbackEvent emit_response=true entity="root_entity" label="OnTest" language=null recipients="EntityScript" script="root"
+RunUpdateOnce
+AssertCallbackSuccess attachment="EntityScript" entity="root_entity" label="OnTest" script="root" expect_string_value="10"
+ReloadScriptFrom script="dep_math" path="updated/shared/math.lua"
+RunUpdateOnce
+EmitScriptCallbackEvent emit_response=true entity="root_entity" label="OnTest" language=null recipients="EntityScript" script="root"
+RunUpdateOnce
+AssertCallbackSuccess attachment="EntityScript" entity="root_entity" label="OnTest" script="root" expect_string_value="15"
